@@ -1,0 +1,23 @@
+{
+  "name": "edge-editor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "clipper2-js": "^1.2.4",
+    "lil-gui": "^0.21.0",
+    "lucide": "^1.14.0",
+    "three": "^0.184.0",
+    "three-edge-projection": "file:../three-edge-projection-main",
+    "three-mesh-bvh": "^0.9.9"
+  }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge Projection Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* FORCED COMPACT SIDEBAR OVERRIDES */
+      .app-toolbar {
+        width: 76px !important;
+        height: auto !important;
+        max-height: calc(100% - 120px) !important;
+        padding: 8px 0 !important;
+        gap: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        scrollbar-width: none !important;
+      }
+      .app-toolbar::-webkit-scrollbar { display: none !important; }
+      .tool-group {
+        gap: 2px !important;
+        padding: 4px 0 !important;
+        width: 100% !important;
+        overflow: hidden !important;
+      }
+      .tool-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2px !important;
+        padding: 0 4px !important;
+      }
+      .tool-button {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 6px !important;
+      }
+      .tool-button i, .tool-button svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+      .tool-button.text-btn {
+        font-size: 8px !important;
+        font-weight: 900 !important;
+      }
+      .group-label {
+        font-size: 7px !important;
+        margin-bottom: 2px !important;
+        letter-spacing: 0.5px !important;
+        opacity: 0.7 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        padding: 0 4px !important;
+        box-sizing: border-box !important;
+      }
+      .separator-horizontal {
+        margin: 6px 0 !important;
+        width: 40px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="logo-container">
+          <div class="logo-icon">E</div>
+          <div class="logo-text">
+            <span class="app-title">EDGE PROJECTION</span>
+            <span class="app-subtitle">TECHNICAL EDITOR</span>
+          </div>
+        </div>
+        <div class="header-center">
+          <div class="breadcrumb">
+            <i data-lucide="folder" size="14"></i>
+            <span id="current-filename">Perseverance.glb</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span id="status-text">Engine Ready</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sidebar Toolbar -->
+      <aside class="app-toolbar">
+        <!-- Project Group -->
+        <div class="tool-group">
+          <div class="tool-grid">
+            <button id="btn-open" class="tool-button primary" title="Open GLB File"><i data-lucide="folder-open"></i></button>
+            <button id="btn-export" class="tool-button secondary" title="Export to SVG"><i data-lucide="download"></i></button>
+          </div>
+        </div>
+
+        <div class="separator-horizontal"></div>
+
+        <!-- Transform Group -->
+        <div class="tool-group">
+          <div class="group-label">EDIT</div>
+          <div class="tool-grid">
+            <button id="tool-mode-translate" class="tool-button active" title="Translate (W)"><i data-lucide="move"></i></button>
+            <button id="tool-mode-rotate" class="tool-button" title="Rotate (E)"><i data-lucide="rotate-3d"></i></button>
+            <button id="tool-mode-scale" class="tool-button" title="Scale (R)"><i data-lucide="scaling"></i></button>
+            <button id="tool-snap" class="tool-button" title="Toggle Snapping (S)"><i data-lucide="magnet"></i></button>
+          </div>
+        </div>
+
+        <div class="separator-horizontal"></div>
+
+        <!-- Selection Group -->
+        <div class="tool-group">
+          <div class="group-label">TARGET</div>
+          <div class="tool-grid">
+            <button id="tool-target-model" class="tool-button active sm" title="Select Model"><i data-lucide="box"></i></button>
+            <button id="tool-target-plane" class="tool-button sm" title="Select Intersection Plane"><i data-lucide="scissors"></i></button>
+          </div>
+        </div>
+
+        <div class="separator-horizontal"></div>
+
+        <!-- Algorithm Group -->
+        <div class="tool-group">
+          <div class="group-label">ALGORITHM</div>
+          <div class="tool-grid">
+            <button id="tool-proj-xz" class="tool-button active sm text-btn" title="XZ Projection (Top)">XZ</button>
+            <button id="tool-proj-xy" class="tool-button sm text-btn" title="XY Projection (Front)">XY</button>
+            <button id="tool-proj-zy" class="tool-button sm text-btn" title="ZY Projection (Side)">ZY</button>
+          </div>
+        </div>
+
+        <div class="separator-horizontal"></div>
+
+        <!-- View Group -->
+        <div class="tool-group">
+          <div class="group-label">VIEW</div>
+          <div class="tool-grid">
+            <button id="tool-center" class="tool-button" title="Center View"><i data-lucide="maximize"></i></button>
+            <button id="tool-home-view" class="tool-button" title="Home View (H)"><i data-lucide="home"></i></button>
+            <button id="tool-view-top" class="tool-button" title="Top View"><i data-lucide="arrow-down"></i></button>
+            <button id="tool-view-bottom" class="tool-button" title="Bottom View"><i data-lucide="arrow-up"></i></button>
+            <button id="tool-view-front" class="tool-button" title="Front View"><i data-lucide="square"></i></button>
+            <button id="tool-view-back" class="tool-button" title="Back View"><i data-lucide="layers"></i></button>
+            <button id="tool-view-left" class="tool-button" title="Left View"><i data-lucide="chevron-left"></i></button>
+            <button id="tool-view-right" class="tool-button" title="Right View"><i data-lucide="chevron-right"></i></button>
+            <button id="tool-rotate-x" class="tool-button" title="Rotate Model X 90°"><i data-lucide="rotate-cw"></i><span class="mini-label">X</span></button>
+            <button id="tool-rotate-y" class="tool-button" title="Rotate Model Y 90°"><i data-lucide="rotate-cw"></i><span class="mini-label">Y</span></button>
+            <button id="tool-rotate-z" class="tool-button" title="Rotate Model Z 90°"><i data-lucide="rotate-cw"></i><span class="mini-label">Z</span></button>
+            <button id="tool-reset-model" class="tool-button" title="Reset Model Orientation"><i data-lucide="rotate-ccw"></i></button>
+          </div>
+        </div>
+
+        <div style="flex: 1;"></div>
+
+        <!-- Tools/Settings Group -->
+        <div class="tool-group">
+          <button id="tool-ruler" class="tool-button" title="Measurement Tool (M)">
+            <i data-lucide="ruler"></i>
+          </button>
+          <button id="tool-toggle-settings" class="tool-button active" title="Toggle Settings">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Viewport -->
+      <main class="viewport-container">
+        <div id="drop-zone" class="drop-zone-overlay">
+          <div style="text-align: center;">
+            <i data-lucide="upload-cloud" style="width: 48px; height: 48px; color: var(--accent-color);"></i>
+            <p style="font-weight: 600; margin-top: 10px;">Drop 3D Model here</p>
+          </div>
+        </div>
+        <canvas id="main-canvas"></canvas>
+      </main>
+
+
+
+        <div id="settings" class="settings-panel">
+          <div class="settings-header">
+            <div class="settings-drag-handle">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <span class="settings-title">PROPERTIES</span>
+          </div>
+          <div id="gui-container"></div>
+        </div>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="status-dot"></div>
+          <span id="status-text">Engine Ready</span>
+        </div>
+        <div style="flex: 1;"></div>
+        <div id="model-info">No model loaded</div>
+        <div id="fps-counter">0 FPS</div>
+      </footer>
+
+      <!-- Initial Loading -->
+      <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div style="margin-top: 30px; font-weight: 800; letter-spacing: 4px; color: var(--accent-color);">INITIALIZING</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
